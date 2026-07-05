@@ -1,9 +1,8 @@
-
 import { CartItemDetails } from "./CartItemDetails";
 import { DeliveryDate } from "./DeliveryDate";
 import { DeliveryOptions } from "./DeliveryOptions";
 
-export function OrderSummary({ cart, deliveryOptions }) {
+export function OrderSummary({ cart, deliveryOptions, loadCart }) {
   return (
     <>
       <div className="order-summary">
@@ -17,12 +16,18 @@ export function OrderSummary({ cart, deliveryOptions }) {
 
             return (
               <div key={cartItem.productId} className="cart-item-container">
-              
-              < DeliveryDate selectedDeliveryOption={selectedDeliveryOption} />
+                <DeliveryDate
+                  selectedDeliveryOption={selectedDeliveryOption}
+                  loadCart={loadCart}
+                />
 
                 <div className="cart-item-details-grid">
                   <CartItemDetails cartItem={cartItem} />
-                  <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} />
+                  <DeliveryOptions
+                    cartItem={cartItem}
+                    deliveryOptions={deliveryOptions}
+                    loadCart={loadCart}
+                  />
                 </div>
               </div>
             );
