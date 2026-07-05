@@ -20,6 +20,11 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
               await loadCart();
             }
 
+            const updateCartItem = async () => {
+              await axios.put(`/api/cart-items/${cartItem.productId}`)
+              await loadCart()
+            }
+
             return (
               <div key={cartItem.productId} className="cart-item-container">
                 <DeliveryDate
@@ -27,8 +32,13 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
                   loadCart={loadCart}
                 />
 
-                <div className="cart-item-details-grid">
-                  <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem}/>
+                <div className="cart-item-details-grid">   
+                  <CartItemDetails 
+                  cartItem={cartItem} 
+                  deleteCartItem={deleteCartItem}
+                  updateCartItem={updateCartItem}
+                  />
+
                   <DeliveryOptions
                     cartItem={cartItem}
                     deliveryOptions={deliveryOptions}

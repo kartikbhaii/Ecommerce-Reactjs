@@ -1,6 +1,6 @@
 import { formatMoney } from "../../utils/money"
 
-export function CartItemDetails({ cartItem, deleteCartItem }) {
+export function CartItemDetails({ cartItem, deleteCartItem, updateCartItem  }) {
 
 
     return (
@@ -22,7 +22,8 @@ export function CartItemDetails({ cartItem, deleteCartItem }) {
                             {cartItem.quantity}
                         </span>
                     </span>
-                    <span className="update-quantity-link link-primary">
+                    <span className="update-quantity-link link-primary"
+                    onClick={updateCartItem}>
                         Update
                     </span>
                     <span className="delete-quantity-link link-primary"
