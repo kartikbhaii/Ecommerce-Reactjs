@@ -7,6 +7,10 @@
     {
       "source": "/images/:path*",
       "destination": "https://ecommerce-reactjs-ali4.onrender.com/images/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
