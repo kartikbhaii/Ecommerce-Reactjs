@@ -17,7 +17,21 @@ export function Header({cart = []}) {
   };
 
   const searchProducts = () => {
-    navigate(`/?search=${search}`)
+    const trimmedSearch = search.trim();
+
+    if (!trimmedSearch) {
+      navigate("/");
+      return;
+    }
+
+    navigate(`/?search=${encodeURIComponent(trimmedSearch)}`);
+  };
+
+  const handleSearchKeyDown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchProducts();
+    }
   };
 
   
@@ -44,6 +58,7 @@ export function Header({cart = []}) {
           placeholder="Search"
           value={search}
           onChange={updateSearchInput}
+          onKeyDown={handleSearchKeyDown}
            />
 
           <button className="search-button" onClick={searchProducts} >
