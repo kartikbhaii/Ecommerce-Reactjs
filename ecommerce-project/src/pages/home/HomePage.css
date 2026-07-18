@@ -5,12 +5,16 @@
 
 /* Hero Banner */
 .hero-banner {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 80px 20px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 48px 20px;
+  min-height: 80px;
   text-align: center;
   color: white;
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-banner::before {
@@ -141,7 +145,7 @@
 .home-page .product-container:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   transform: translateY(-4px);
-  border-color: #667eea;
+  border-color: #10b981;
 }
 
 .home-page .product-container:hover::before {
@@ -197,7 +201,7 @@
 }
 
 .home-page .product-rating-count {
-  color: #667eea;
+  color: #10b981;
   cursor: auto;
   font-size: 12px;
   font-weight: 600;
@@ -206,7 +210,7 @@
 .home-page .product-price {
   font-weight: 700;
   font-size: 18px;
-  color: #667eea;
+  color: #10b981;
   margin-bottom: 12px;
 }
 
@@ -224,13 +228,13 @@
 }
 
 .home-page .product-quantity-container select:hover {
-  border-color: #667eea;
+  border-color: #10b981;
 }
 
 .home-page .product-quantity-container select:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
 .home-page .product-spacer {
@@ -258,7 +262,7 @@
   padding: 10px;
   height: 40px;
   margin-top: 8px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -270,7 +274,7 @@
 
 .home-page .add-to-cart-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
 }
 
 .home-page .add-to-cart-button:active {

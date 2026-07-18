@@ -6,7 +6,7 @@ import checkmark from "../../assets/icons/checkmark.png";
 export function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
 
-  const [added, setAdded] = useState(false)
+  const [added, setAdded] = useState(false);
 
   const addToCart = async () => {
     await axios.post("/api/cart-items", {
@@ -14,10 +14,10 @@ export function Product({ product, loadCart }) {
       quantity: quantity,
     });
     loadCart();
-    setAdded(true)
-    setTimeout(()=>{
-      setAdded(false)
-    }, 2000)
+    setAdded(true);
+    setTimeout(() => {
+      setAdded(false);
+    }, 2000);
   };
 
   const selectQuantity = (event) => {
@@ -63,14 +63,12 @@ export function Product({ product, loadCart }) {
 
       <div className="product-spacer"></div>
 
-      <div
-        className="added-to-cart"
-        style={{ opacity: added ? 1 : 0 }}
-      >
-        <img src={checkmark}
-        />
-        Added
-      </div>
+      {added && (
+        <div className="added-to-cart">
+          <img src={checkmark} alt="" />
+          Added
+        </div>
+      )}
 
       <button className="add-to-cart-button button-primary" onClick={addToCart}>
         Add to Cart
